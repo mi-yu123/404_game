@@ -1,0 +1,14 @@
+services:
+  web:
+    build: .
+    command: bash
+    volumes:
+      - .:/app
+      - bundle:/usr/local/bundle
+    ports:
+      - "3000:3000"
+    stdin_open: true
+    tty: true
+
+volumes:
+  bundle:
