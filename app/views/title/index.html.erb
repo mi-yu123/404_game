@@ -4,12 +4,14 @@
   <div class="title-content">
     <h1>404</h1>
     <h2>NOT FOUND</h2>
-    <p class="description">YOU ARE NOT SUPPOSED TO BE HERE.</p>
+    <p class="description">
+      YOU ARE NOT SUPPOSED TO BE HERE.
+    </p>
   </div>
 
-  <div class="enter-button">
+  <%= link_to directory_path, class: "enter-button" do %>
     <p>[ ENTER ]</p>
-  </div>
+  <% end %>
 
   <p class="footer-message">WELCOME BACK.</p>
 </div>

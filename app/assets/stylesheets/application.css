@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  min-height: 100%;
+}
+
 /* =================================
    404 - TITLE SCREEN
 ================================= */
@@ -153,5 +161,101 @@
 
   96% {
     transform: translate(-2px, 0);
+  }
+}
+
+
+/* =================================
+   DIRECTORY SCREEN
+================================= */
+
+.directory-screen {
+  min-height: 100vh;
+  padding: 40px;
+  background: #08080b;
+  color: #e8d9f0;
+  font-family: monospace;
+}
+
+.directory-header {
+  display: flex;
+  justify-content: space-between;
+  color: #79c7d4;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.directory-content {
+  width: min(600px, 100%);
+  margin: 100px auto;
+}
+
+.directory-content h1 {
+  color: #d56ab7;
+  font-size: 48px;
+  letter-spacing: 8px;
+  text-shadow: 0 0 15px #7b4ca0;
+}
+
+.directory-description {
+  margin: 15px 0 40px;
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.directory-menu {
+  display: flex;
+  flex-direction: column;
+}
+
+.directory-menu a {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 15px;
+  border-bottom: 1px solid #30233a;
+  color: #79c7d4;
+  text-decoration: none;
+  letter-spacing: 3px;
+  transition: 0.3s;
+}
+
+.directory-menu a span {
+  color: #777;
+  font-size: 11px;
+}
+
+.directory-menu a:hover {
+  padding-left: 30px;
+  background: #21152f;
+  color: #d56ab7;
+  text-shadow: 0 0 10px #d56ab7;
+}
+
+.directory-warning {
+  margin-top: 50px;
+  color: #d56ab7;
+  font-size: 11px;
+  text-align: center;
+  letter-spacing: 3px;
+}
+
+@media (max-width: 600px) {
+  .directory-screen {
+    padding: 20px;
+  }
+
+  .directory-header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .directory-content {
+    margin-top: 70px;
+  }
+
+  .directory-menu a {
+    gap: 10px;
+    font-size: 12px;
   }
 }
