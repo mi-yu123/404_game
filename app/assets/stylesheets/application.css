@@ -1,10 +1,157 @@
-/*
- * This is a manifest file that'll be compiled into application.css.
- *
- * With Propshaft, assets are served efficiently without preprocessing steps. You can still include
- * application-wide styles in this file, but keep in mind that CSS precedence will follow the standard
- * cascading order, meaning styles declared later in the document or manifest will override earlier ones,
- * depending on specificity.
- *
- * Consider organizing styles into separate files for maintainability.
- */
+@import "tailwindcss";
+
+/* =================================
+   404 - TITLE SCREEN
+================================= */
+
+.title-screen {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  background: #08080b;
+  color: #e8d9f0;
+  font-family: monospace;
+}
+
+/* CRT scanlines */
+.title-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.35) 3px,
+    rgba(0, 0, 0, 0.35) 4px
+  );
+}
+
+/* Background glow */
+.title-screen::after {
+  content: "";
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: #7b4ca0;
+  filter: blur(180px);
+  opacity: 0.15;
+  pointer-events: none;
+}
+
+/* System status */
+.system-status {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  color: #79c7d4;
+  font-size: 12px;
+  letter-spacing: 4px;
+}
+
+/* Main title */
+.title-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.title-content h1 {
+  margin: 0;
+  color: #d56ab7;
+  font-size: clamp(100px, 20vw, 180px);
+  font-weight: 900;
+  letter-spacing: 12px;
+
+  text-shadow:
+    4px 0 #79c7d4,
+    -4px 0 #7b4ca0,
+    0 0 30px rgba(213, 106, 183, 0.7);
+
+  animation: glitch 3s infinite;
+}
+
+.title-content h2 {
+  margin-top: -15px;
+  color: #e8d9f0;
+  font-size: 22px;
+  letter-spacing: 12px;
+}
+
+.description {
+  margin-top: 25px;
+  color: #888;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+/* ENTER button */
+.enter-button {
+  position: relative;
+  z-index: 2;
+  margin-top: 70px;
+  padding: 15px 45px;
+  border: 1px solid #79c7d4;
+
+  color: #79c7d4;
+  letter-spacing: 5px;
+  cursor: pointer;
+
+  animation: blink 1.5s infinite;
+  transition: 0.3s;
+}
+
+.enter-button:hover {
+  color: #08080b;
+  background: #79c7d4;
+  box-shadow: 0 0 25px #79c7d4;
+}
+
+.footer-message {
+  position: absolute;
+  bottom: 35px;
+  z-index: 2;
+  color: #d56ab7;
+  font-size: 12px;
+  letter-spacing: 5px;
+}
+
+/* Animations */
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes glitch {
+  0%, 90%, 100% {
+    transform: translate(0);
+  }
+
+  92% {
+    transform: translate(-3px, 2px);
+  }
+
+  94% {
+    transform: translate(3px, -2px);
+  }
+
+  96% {
+    transform: translate(-2px, 0);
+  }
+}
