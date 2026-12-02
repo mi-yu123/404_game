@@ -23,8 +23,24 @@
       <h1>FORUM</h1>
       <p>ANONYMOUS MESSAGE BOARD</p>
 
-      <p>WELCOME TO THE FORUM.</p>
-      <p>NO ONE KNOWS WHO IS HERE.</p>
+      <div class="forum-posts">
+        <% @posts.each do |post| %>
+          <article class="forum-post <%= 'user001-post' if post.user_name == 'user_001' %>">
+    
+            <div class="post-header">
+              <span>[<%= post.user_name %>]</span>
+              <span><%= post.posted_at.strftime("%Y-%m-%d %H:%M:%S") %></span>
+            </div>
+    
+            <p class="post-message"><%= post.message %></p>
+    
+            <% if post.user_name == "user_001" %>
+              <p class="post-warning">[ UNKNOWN USER DETECTED ]</p>
+            <% end %>
+    
+          </article>
+        <% end %>
+      </div>
     </main>
 
     <footer class="browser-status">
