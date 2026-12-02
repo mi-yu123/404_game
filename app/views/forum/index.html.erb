@@ -1,52 +1,28 @@
-<div class="browser-screen">
-  <div class="browser-window">
+<div class="forum-posts">
+  <% @posts.each do |post| %>
 
-    <header class="browser-titlebar">
-      <span>404 - FORUM</span>
-      <div class="window-buttons">
-        <span>_</span>
-        <span>□</span>
-        <span>×</span>
-      </div>
-    </header>
+    <%= link_to forum_post_path(post), class: "forum-post-link" do %>
 
-    <div class="browser-toolbar">
-      <span>←</span>
-      <span>→</span>
-      <span>⟳</span>
-      <div class="address-bar">
-        http://404.local/forum
-      </div>
-    </div>
+      <article class="forum-post <%= 'user001-post' if post.user_name == 'user_001' %>">
 
-    <main class="browser-page">
-      <h1>FORUM</h1>
-      <p>ANONYMOUS MESSAGE BOARD</p>
+        <div class="post-header">
+          <span>[<%= post.user_name %>]</span>
+          <span><%= post.posted_at.strftime("%Y-%m-%d %H:%M:%S") %></span>
+        </div>
 
-      <div class="forum-posts">
-        <% @posts.each do |post| %>
-          <article class="forum-post <%= 'user001-post' if post.user_name == 'user_001' %>">
-    
-            <div class="post-header">
-              <span>[<%= post.user_name %>]</span>
-              <span><%= post.posted_at.strftime("%Y-%m-%d %H:%M:%S") %></span>
-            </div>
-    
-            <p class="post-message"><%= post.message %></p>
-    
-            <% if post.user_name == "user_001" %>
-              <p class="post-warning">[ UNKNOWN USER DETECTED ]</p>
-            <% end %>
-    
-          </article>
+        <p class="post-message"><%= post.message %></p>
+
+        <% if post.user_name == "user_001" %>
+          <p class="post-warning">
+            [ UNKNOWN USER DETECTED ]
+          </p>
         <% end %>
-      </div>
-    </main>
 
-    <footer class="browser-status">
-      CONNECTION: UNKNOWN
-      <span>USER: GUEST_000</span>
-    </footer>
+        <p class="post-open">[ OPEN THREAD ]</p>
 
-  </div>
+      </article>
+
+    <% end %>
+
+  <% end %>
 </div>

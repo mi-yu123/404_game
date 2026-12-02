@@ -332,3 +332,126 @@ body {
     transform: translateX(-2px);
   }
 }
+
+/* FORUM POST LINK */
+
+.forum-post-link {
+  display: block;
+  margin-bottom: 20px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.forum-post-link .forum-post {
+  margin-bottom: 0;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.forum-post-link:hover .forum-post {
+  border-color: #79c7d4;
+  background: rgba(33, 21, 47, 0.8);
+  box-shadow: 0 0 15px rgba(121, 199, 212, 0.2);
+}
+
+.post-open {
+  margin-top: 20px;
+  color: #79c7d4;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: right;
+}
+
+/* THREAD DETAIL */
+
+.thread-page {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 60px 30px;
+  box-sizing: border-box;
+}
+
+.thread-label {
+  color: #79c7d4;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.thread-page h1 {
+  color: #d56ab7;
+  letter-spacing: 6px;
+  margin-bottom: 40px;
+}
+
+.thread-content {
+  padding: 30px;
+  border: 1px solid #30233a;
+  background: rgba(33, 21, 47, 0.35);
+}
+
+.user001-thread {
+  border-color: #d56ab7;
+  box-shadow: 0 0 20px rgba(213, 106, 183, 0.2);
+}
+
+.user001-thread .post-header {
+  color: #d56ab7;
+}
+
+.back-link {
+  display: inline-block;
+  margin-top: 40px;
+  color: #79c7d4;
+  text-decoration: none;
+  letter-spacing: 3px;
+}
+
+.back-link:hover {
+  color: #d56ab7;
+  text-shadow: 0 0 10px #d56ab7;
+}
+
+/* USER_001 HORROR EFFECT */
+
+.user001-screen {
+  animation: screen-glitch 0.4s ease-in-out 2;
+}
+
+.system-error {
+  margin-top: 25px;
+  color: #ff1744;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-shadow: 0 0 10px #ff1744;
+  animation: blink 0.8s infinite;
+}
+
+.user001-thread .post-message {
+  color: #ffb8e9;
+  text-shadow: 0 0 12px rgba(213, 106, 183, 0.7);
+}
+
+@keyframes screen-glitch {
+  0%, 100% {
+    transform: translateX(0);
+    filter: none;
+  }
+
+  20% {
+    transform: translateX(-4px);
+    filter: hue-rotate(90deg);
+  }
+
+  40% {
+    transform: translateX(4px);
+  }
+
+  60% {
+    transform: translateX(-2px);
+    filter: hue-rotate(-90deg);
+  }
+
+  80% {
+    transform: translateX(2px);
+  }
+}

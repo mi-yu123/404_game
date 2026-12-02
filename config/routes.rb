@@ -1,6 +1,8 @@
 Rails.application.routes.draw do
+  get "forum_posts/show"
   root "title#index"
   get "directory", to: "directory#index"
+  resources :forum_posts, only: [:show]
   get "forum", to: "forum#index"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

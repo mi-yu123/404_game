@@ -1,0 +1,65 @@
+<div class="browser-screen <%= 'user001-screen' if @post.user_name == 'user_001' %>">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - THREAD VIEWER</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">
+        http://404.local/forum_posts/<%= @post.id %>
+      </div>
+    </div>
+
+    <main class="browser-page thread-page">
+
+      <p class="thread-label">THREAD VIEWER</p>
+
+      <h1>MESSAGE DETAIL</h1>
+
+      <article class="thread-content <%= 'user001-thread' if @post.user_name == 'user_001' %>">
+
+        <div class="post-header">
+          <span>[<%= @post.user_name %>]</span>
+          <span><%= @post.posted_at.strftime("%Y-%m-%d %H:%M:%S") %></span>
+        </div>
+
+        <p class="post-message"><%= @post.message %></p>
+
+        <% if @post.user_name == "user_001" %>
+          <p class="post-warning">
+            <% if @post.user_name == "user_001" %>
+              <p class="system-error">
+                WARNING: UNAUTHORIZED ACCESS
+              </p>
+              <p class="system-error">
+                USER_001 IS WATCHING YOU.
+              </p>
+            <% end %>
+            [ UNKNOWN USER DETECTED ]
+          </p>
+        <% end %>
+
+      </article>
+
+      <%= link_to forum_path, class: "back-link" do %>
+        [ BACK TO FORUM ]
+      <% end %>
+
+    </main>
+
+    <footer class="browser-status">
+      CONNECTION: UNKNOWN
+      <span>USER: GUEST_000</span>
+    </footer>
+
+  </div>
+</div>
