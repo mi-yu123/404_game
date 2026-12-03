@@ -1,0 +1,64 @@
+<div class="browser-screen <%= 'user001-screen' if @user[:id] == 'user_001' %>">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - USER PROFILE</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">
+        http://404.local/users/<%= @user[:id] %>
+      </div>
+    </div>
+
+    <main class="browser-page user-profile-page">
+
+      <p class="users-label">404://USER_PROFILE</p>
+
+      <h1>USER PROFILE</h1>
+
+      <div class="profile-card">
+        <p class="profile-id">
+          USER ID: <%= @user[:id] %>
+        </p>
+
+        <p>
+          STATUS: <%= @user[:status] %>
+        </p>
+
+        <p>
+          LAST LOGIN: <%= @user[:last_login] %>
+        </p>
+
+        <% if @user[:id] == "user_001" %>
+          <div class="profile-warning">
+            <p>[ ACCESS DENIED ]</p>
+            <p>USER DATA IS CORRUPTED.</p>
+            <p>THIS USER DOES NOT EXIST.</p>
+          </div>
+
+          <p class="profile-message">
+            USER_001 IS WATCHING YOU.
+          </p>
+        <% end %>
+      </div>
+
+      <%= link_to "[ BACK TO USERS ]", users_path, class: "back-link" %>
+
+    </main>
+
+    <footer class="browser-status">
+      PROFILE ACCESS: <%= @user[:status] %>
+      <span>404 SYSTEM</span>
+    </footer>
+
+  </div>
+</div>

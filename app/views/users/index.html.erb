@@ -1,0 +1,63 @@
+<div class="browser-screen">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - USER DATABASE</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">http://404.local/users</div>
+    </div>
+
+    <main class="browser-page users-page">
+      <p class="users-label">404://DATABASE</p>
+
+      <h1>USER DATABASE</h1>
+
+      <p class="users-description">
+        REGISTERED USERS AND ACCESS RECORDS.
+      </p>
+
+      <% if session[:viewed_user_001] %>
+        <div class="user001-accessed">
+          [ WARNING: USER_001 PROFILE ACCESSED ]
+
+          <p>SOMEONE HAS NOTICED YOUR ACCESS.</p>
+        </div>
+      <% end %>
+
+      <div class="users-list">
+        <% @users.each do |user| %>
+          <%= link_to user_path(user[:id]), class: "user-record #{'user001-record' if user[:id] == 'user_001'}" do %>
+            <div class="user-info">
+              <p class="user-id"><%= user[:id] %></p>
+              <p class="user-last-login">
+                LAST LOGIN: <%= user[:last_login] %>
+              </p>
+            </div>
+      
+            <div class="user-status">
+              <%= user[:status] %>
+            </div>
+          <% end %>
+        <% end %>
+        </div>
+
+      <%= link_to "[ BACK TO DIRECTORY ]", directory_path, class: "back-link" %>
+    </main>
+
+    <footer class="browser-status">
+      DATABASE CONNECTION: ESTABLISHED
+      <span>USERS: <%= @users.length %></span>
+    </footer>
+
+  </div>
+</div>
