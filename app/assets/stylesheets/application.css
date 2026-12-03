@@ -569,3 +569,22 @@ body {
     padding: 35px 20px;
   }
 }
+
+/* ARCHIVE UNLOCKED */
+
+.archive-unlocked {
+  margin-bottom: 30px;
+  padding: 20px;
+  border: 1px solid #d56ab7;
+  background: rgba(213, 106, 183, 0.08);
+  color: #d56ab7;
+  font-size: 12px;
+  letter-spacing: 3px;
+  animation: blink 2s infinite;
+}
+
+.archive-unlocked p {
+  margin-top: 10px;
+  color: #e8d9f0;
+  font-size: 11px;
+}
