@@ -26,8 +26,15 @@
       <h1>ARCHIVE</h1>
 
       <p class="archive-description">
-        RECOVERED FILES AND RECORDS.
+      RECOVERED FILES AND RECORDS.
       </p>
+    
+      <% if session[:read_user_001] %>
+        <div class="archive-unlocked">
+          [ NEW RECORD UNLOCKED ]
+          <p>USER_001 DATA HAS BEEN ACCESSED.</p>
+        </div>
+      <% end %>
 
       <div class="archive-file-list">
 

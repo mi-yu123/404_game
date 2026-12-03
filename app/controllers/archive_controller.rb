@@ -6,8 +6,13 @@ class ArchiveController < ApplicationController
 
   def show
     @file = archive_files.find { |file| file[:id] == params[:id] }
-
+  
     raise ActiveRecord::RecordNotFound unless @file
+  
+    # user_001の記録を読んだことを保存
+    if @file[:id] == "user_001"
+      session[:read_user_001] = true
+    end
   end
 
   private
