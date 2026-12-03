@@ -7,6 +7,9 @@ Rails.application.routes.draw do
 
   get "archive", to: "archive#index"
   get "archive/:id", to: "archive#show", as: "archive_file"
+
+  get "users", to: "users#index"
+  get "users/:id", to: "users#show", as: "user"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
