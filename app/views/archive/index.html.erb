@@ -1,0 +1,63 @@
+<div class="browser-screen">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - ARCHIVE</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">
+        http://404.local/archive
+      </div>
+    </div>
+
+    <main class="browser-page archive-page">
+
+      <p class="archive-label">404://ARCHIVE</p>
+
+      <h1>ARCHIVE</h1>
+
+      <p class="archive-description">
+        RECOVERED FILES AND RECORDS.
+      </p>
+
+      <div class="archive-file-list">
+
+        <% @files.each do |file| %>
+
+          <%= link_to archive_file_path(file[:id]), class: "archive-file" do %>
+
+            <div class="file-icon">[FILE]</div>
+
+            <div class="file-info">
+              <p class="file-name"><%= file[:name] %></p>
+              <p class="file-description"><%= file[:description] %></p>
+            </div>
+
+            <span class="file-date"><%= file[:date] %></span>
+
+          <% end %>
+
+        <% end %>
+
+      </div>
+
+      <%= link_to "[ BACK TO DIRECTORY ]", directory_path, class: "back-link" %>
+
+    </main>
+
+    <footer class="browser-status">
+      CONNECTION: UNKNOWN
+      <span>FILES: <%= @files.length %></span>
+    </footer>
+
+  </div>
+</div>

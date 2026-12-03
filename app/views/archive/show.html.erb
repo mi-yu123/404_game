@@ -1,0 +1,48 @@
+<div class="browser-screen">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - FILE VIEWER</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">
+        http://404.local/archive/<%= @file[:id] %>
+      </div>
+    </div>
+
+    <main class="browser-page archive-detail">
+
+      <p class="archive-label">FILE VIEWER</p>
+
+      <h1><%= @file[:name] %></h1>
+
+      <div class="file-meta">
+        <p>FILE DATE: <%= @file[:date] %></p>
+        <p>DESCRIPTION: <%= @file[:description] %></p>
+        <p>STATUS: RECOVERED</p>
+      </div>
+
+      <div class="file-content">
+        <pre><%= @file[:content] %></pre>
+      </div>
+
+      <%= link_to "[ BACK TO ARCHIVE ]", archive_path, class: "back-link" %>
+
+    </main>
+
+    <footer class="browser-status">
+      FILE ACCESS: GRANTED
+      <span>404 SYSTEM</span>
+    </footer>
+
+  </div>
+</div>
