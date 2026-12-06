@@ -1,0 +1,101 @@
+<div class="browser-screen">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - LOST LOCATION</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">
+        http://404.local/lost/<%= @area[:id] %>
+      </div>
+    </div>
+
+    <main class="browser-page lost-detail-page">
+
+      <p class="lost-label">404://LOST/<%= @area[:id].upcase %></p>
+
+      <h1><%= @area[:name] %></h1>
+
+      <p class="lost-description">
+        <%= @area[:description] %>
+      </p>
+
+      <div class="exploration-scene">
+
+        <div class="scene-noise"></div>
+
+        <div class="scene-content">
+          <p class="scene-location">
+            LOCATION: <%= @area[:name] %>
+          </p>
+
+          <p class="scene-message">
+            <%= simple_format(@area[:message]) %>
+          </p>
+
+          <p class="scene-time">
+            TIME: UNKNOWN
+          </p>
+        </div>
+
+      </div>
+
+      <% if @result %>
+      <div class="exploration-result">
+        <p class="result-label">
+          [ <%= @result[:title] %> ]
+        </p>
+    
+        <p class="result-message">
+          <%= simple_format(@result[:message]) %>
+        </p>
+    
+        <%= link_to "[ CONTINUE EXPLORING ]",
+            lost_area_path(@area[:id]),
+            class: "back-link" %>
+      </div>
+    
+    <% elsif @area[:id] == "mall" %>
+      <div class="exploration-options">
+        <p>[ WHAT DO YOU WANT TO DO? ]</p>
+    
+        <%= button_to "LOOK AROUND",
+            explore_lost_area_path(@area[:id]),
+            method: :post,
+            params: { choice: "look" },
+            class: "exploration-option" %>
+    
+        <%= button_to "CHECK THE INFORMATION BOARD",
+            explore_lost_area_path(@area[:id]),
+            method: :post,
+            params: { choice: "board" },
+            class: "exploration-option" %>
+    
+        <%= button_to "LISTEN CAREFULLY",
+            explore_lost_area_path(@area[:id]),
+            method: :post,
+            params: { choice: "listen" },
+            class: "exploration-option" %>
+      </div>
+    <% end %>
+
+      <%= link_to "[ BACK TO LOST ]", lost_path, class: "back-link" %>
+
+    </main>
+
+    <footer class="browser-status">
+      LOCATION: UNKNOWN
+      <span>CONNECTION: UNSTABLE</span>
+    </footer>
+
+  </div>
+</div>

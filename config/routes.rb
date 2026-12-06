@@ -10,6 +10,10 @@ Rails.application.routes.draw do
 
   get "users", to: "users#index"
   get "users/:id", to: "users#show", as: "user"
+
+  get "lost", to: "lost#index"
+  get "lost/:id", to: "lost#show", as: "lost_area"
+  post "lost/:id/explore", to: "lost#explore", as: "explore_lost_area"
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

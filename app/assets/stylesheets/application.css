@@ -820,3 +820,272 @@ body {
   color: #e8d9f0;
   font-size: 11px;
 }
+
+/* LOST */
+
+.lost-page {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 60px 30px;
+  box-sizing: border-box;
+}
+
+.lost-label {
+  color: #79c7d4;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+.lost-page h1 {
+  color: #d56ab7;
+  font-size: 42px;
+  letter-spacing: 8px;
+  margin: 20px 0;
+}
+
+.lost-description {
+  color: #888;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 40px;
+}
+
+.lost-warning {
+  padding: 20px;
+  margin-bottom: 35px;
+  border: 1px solid #ff4b9b;
+  background: rgba(255, 75, 155, 0.05);
+  color: #ff4b9b;
+  font-size: 11px;
+  letter-spacing: 2px;
+  line-height: 2;
+  animation: blink 3s infinite;
+}
+
+.lost-area-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.lost-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 25px 20px;
+  border-bottom: 1px solid #30233a;
+  color: #e8d9f0;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+a.lost-area:hover {
+  background: rgba(121, 199, 212, 0.08);
+  padding-left: 30px;
+  border-color: #79c7d4;
+}
+
+.lost-area-name {
+  color: #d56ab7;
+  font-size: 15px;
+  letter-spacing: 3px;
+}
+
+.lost-area-description {
+  color: #888;
+  font-size: 10px;
+  margin-top: 8px;
+  letter-spacing: 1px;
+}
+
+.lost-area-status {
+  color: #79c7d4;
+  font-size: 10px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.locked-area {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.locked-area .lost-area-name {
+  color: #888;
+}
+
+@media (max-width: 600px) {
+  .lost-page {
+    padding: 35px 20px;
+  }
+
+  .lost-page h1 {
+    font-size: 30px;
+    letter-spacing: 5px;
+  }
+
+  .lost-area {
+    padding: 20px 10px;
+    gap: 10px;
+  }
+
+  .lost-area-name {
+    font-size: 12px;
+  }
+
+  .lost-area-status {
+    font-size: 9px;
+  }
+}
+
+/* LOST DETAIL */
+
+.lost-detail-page {
+  width: min(900px, 100%);
+  margin: 0 auto;
+  padding: 60px 30px;
+  box-sizing: border-box;
+}
+
+.lost-detail-page h1 {
+  color: #d56ab7;
+  font-size: 36px;
+  letter-spacing: 6px;
+  margin: 20px 0;
+}
+
+.exploration-scene {
+  position: relative;
+  min-height: 350px;
+  margin: 40px 0;
+  padding: 30px;
+  overflow: hidden;
+  border: 1px solid #493052;
+  background:
+    linear-gradient(rgba(8, 8, 11, 0.55), rgba(8, 8, 11, 0.9)),
+    repeating-linear-gradient(
+      0deg,
+      #21152f 0px,
+      #21152f 2px,
+      #08080b 4px,
+      #08080b 6px
+    );
+}
+
+.scene-noise {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    transparent 0px,
+    rgba(121, 199, 212, 0.04) 1px,
+    transparent 3px
+  );
+}
+
+.scene-content {
+  position: relative;
+  z-index: 1;
+}
+
+.scene-location {
+  color: #79c7d4;
+  font-size: 11px;
+  letter-spacing: 3px;
+}
+
+.scene-message {
+  margin-top: 70px;
+  color: #e8d9f0;
+  font-size: 16px;
+  line-height: 2.5;
+  letter-spacing: 2px;
+}
+
+.scene-time {
+  margin-top: 70px;
+  color: #888;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.exploration-options {
+  margin: 40px 0;
+}
+
+.exploration-options > p {
+  color: #79c7d4;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.exploration-option {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+  padding: 18px;
+  border: 1px solid #493052;
+  background: transparent;
+  color: #d56ab7;
+  text-align: left;
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.exploration-option:hover {
+  border-color: #79c7d4;
+  background: rgba(121, 199, 212, 0.08);
+  padding-left: 28px;
+}
+
+@media (max-width: 600px) {
+  .lost-detail-page {
+    padding: 35px 20px;
+  }
+
+  .exploration-scene {
+    padding: 20px;
+  }
+
+  .scene-message {
+    font-size: 13px;
+  }
+}
+
+.exploration-result {
+  margin: 40px 0;
+  padding: 30px;
+  border: 1px solid #7b4ca0;
+  background: rgba(33, 21, 47, 0.25);
+}
+
+.result-label {
+  color: #79c7d4;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 30px;
+}
+
+.result-message {
+  color: #e8d9f0;
+  font-size: 14px;
+  line-height: 2.5;
+  letter-spacing: 2px;
+}
+
+.exploration-result .back-link {
+  display: inline-block;
+  margin-top: 30px;
+}
+
+.exploration-options form {
+  margin: 10px 0;
+}
+
+.exploration-options form button {
+  width: 100%;
+}

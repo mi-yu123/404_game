@@ -1,0 +1,89 @@
+<div class="browser-screen">
+  <div class="browser-window">
+
+    <header class="browser-titlebar">
+      <span>404 - LOST DIRECTORY</span>
+      <div class="window-buttons">
+        <span>_</span>
+        <span>□</span>
+        <span>×</span>
+      </div>
+    </header>
+
+    <div class="browser-toolbar">
+      <span>←</span>
+      <span>→</span>
+      <span>⟳</span>
+      <div class="address-bar">http://404.local/lost</div>
+    </div>
+
+    <main class="browser-page lost-page">
+
+      <p class="lost-label">404://LOST</p>
+
+      <h1>LOST PLACES</h1>
+
+      <p class="lost-description">
+        LOCATIONS THAT SHOULD NOT EXIST.
+      </p>
+
+      <div class="lost-warning">
+        <p>WARNING: UNSTABLE CONNECTION</p>
+        <p>DO NOT STAY HERE TOO LONG.</p>
+      </div>
+
+      <div class="lost-area-list">
+
+        <% @areas.each do |area| %>
+          <% if area[:status] == "ACCESSIBLE" %>
+
+            <%= link_to lost_area_path(area[:id]), class: "lost-area" do %>
+              <div class="lost-area-info">
+                <p class="lost-area-name">
+                  <%= area[:name] %>
+                </p>
+
+                <p class="lost-area-description">
+                  <%= area[:description] %>
+                </p>
+              </div>
+
+              <span class="lost-area-status">
+                [ ACCESS ]
+              </span>
+            <% end %>
+
+          <% else %>
+
+            <div class="lost-area locked-area">
+              <div class="lost-area-info">
+                <p class="lost-area-name">
+                  <%= area[:name] %>
+                </p>
+
+                <p class="lost-area-description">
+                  <%= area[:description] %>
+                </p>
+              </div>
+
+              <span class="lost-area-status">
+                [ LOCKED ]
+              </span>
+            </div>
+
+          <% end %>
+        <% end %>
+
+      </div>
+
+      <%= link_to "[ BACK TO DIRECTORY ]", directory_path, class: "back-link" %>
+
+    </main>
+
+    <footer class="browser-status">
+      LOCATION: UNKNOWN
+      <span>CONNECTION: UNSTABLE</span>
+    </footer>
+
+  </div>
+</div>
